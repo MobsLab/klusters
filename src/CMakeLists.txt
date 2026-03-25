@@ -45,16 +45,26 @@ set(klusters_SRCS
 	prefwaveformviewlayout.cpp 
 	prefclusterviewlayout.cpp)
 
-qt4_add_resources(klusters_SRCS klusters-cursors.qrc klusters-icons.qrc) 
-
-set(klusters_UI prefwaveformviewlayout.ui prefgenerallayout.ui prefclusterviewlayout.ui ) 
-qt4_wrap_ui(klusters_SRCS ${klusters_UI})
+if(Qt6Core_FOUND)
+  qt_add_resources(klusters_SRCS klusters-cursors.qrc klusters-icons.qrc) 
+  set(klusters_UI prefwaveformviewlayout.ui prefgenerallayout.ui prefclusterviewlayout.ui ) 
+  qt_wrap_ui(klusters_SRCS ${klusters_UI})
+else()
+  qt4_add_resources(klusters_SRCS klusters-cursors.qrc klusters-icons.qrc) 
+  set(klusters_UI prefwaveformviewlayout.ui prefgenerallayout.ui prefclusterviewlayout.ui ) 
+  qt4_wrap_ui(klusters_SRCS ${klusters_UI})
+endif()
 
 add_executable(klusters WIN32 ${klusters_SRCS} )
 
-if(Qt5Core_FOUND)
+if(Qt6Core_FOUND)
+  target_link_libraries( klusters ${LIBKLUSTERSSHARED_LIBRARY} Qt6::Widgets Qt6::Xml)
+  if(Qt6WebEngineWidgets_FOUND)
+    target_link_libraries( klusters Qt6::WebEngineWidgets)
+  endif()
+elseif(Qt5Core_FOUND)
   target_link_libraries( klusters ${LIBKLUSTERSSHARED_LIBRARY} Qt5::Widgets Qt5::Xml ${Qt5WebKitWidgets_LIBRARIES})
-else(Qt5Core_FOUND)
+else()
   target_link_libraries( klusters ${LIBKLUSTERSSHARED_LIBRARY} ${QT_LIBRARIES} ${QT_QTXML_LIBRARY})
 endif()
 
