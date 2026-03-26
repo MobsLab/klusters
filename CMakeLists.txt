@@ -97,7 +97,6 @@ set( QT_USE_XML TRUE)
 
 # tell cmake where to search for Qt headers:
 include_directories(${QT_INCLUDE_DIR} ${CMAKE_CURRENT_BINARY_DIR} ${QT_QTXML_INCLUDE_DIR} ${LIBKLUSTERSSHARED_INCLUDE_DIR})
-include_directories(/usr/include/klustersshared)
 
 # This macro is for internal use only
 # Return the directories present in gcc's include path.
@@ -362,7 +361,7 @@ if(UNIX)
             set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Michaël Zugaro")
             set(CPACK_DEBIAN_PACKAGE_SECTION "Science")
             set(CPACK_DEBIAN_PACKAGE_RECOMMENDS "nphys-data, neuroscope, ndmanager")
-            set(CPACK_DEBIAN_PACKAGE_DEPENDS "libklustersshared, libqt4-network, libqt4-xml, libqtcore4, libqtgui4, libqtwebkit4")
+            set(CPACK_DEBIAN_PACKAGE_DEPENDS "libklustersshared, libqt6xml6, libqt6core6, libqt6gui6, libqt6webchannel6")
             set(CPACK_DEBIAN_PACKAGE_HOMEPAGE "http://klusters.sourceforge.net")
             set(CPACK_GENERATOR "DEB")
             set(CPACK_PACKAGE_FILE_NAME ${CPACK_PACKAGE_NAME}_${CPACK_PACKAGE_VERSION}-${RELEASE}_${CPACK_DEBIAN_PACKAGE_ARCHITECTURE})
